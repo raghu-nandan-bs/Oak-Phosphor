@@ -12,7 +12,7 @@ A warm, retro-terminal theme for [Obsidian](https://obsidian.md): very dark beig
 - Monospace text font for the terminal feel (optional, easy to remove)
 - Full set of syntax-highlight colors for code blocks
 - Callouts, tags, links, blockquotes and lists all styled from one palette
-- Same look in both Obsidian light and dark mode
+- Light mode variant: the same oak and amber, printed on aged parchment
 - Optional CRT scanline overlay
 
 ## Installation
@@ -47,6 +47,23 @@ All colors live in one place, at the top of `theme.css`, inside `:root`:
 | `--crt-amber-hi` | `#f0c070` | Hover and bold text |
 
 Change a value there and the whole theme follows. Want green phosphor instead of amber? Swap the `--crt-amber` values for a green.
+
+### Light mode
+
+When Obsidian is in light mode, the `.theme-light` block (section 2b of `theme.css`) swaps in a parchment palette. Only the palette changes, so every element keeps the same styling as dark mode:
+
+| Variable | Light value | Use |
+| --- | --- | --- |
+| `--crt-bg` | `#f3ead5` | Main background (parchment) |
+| `--crt-bg1` | `#e8dcc0` | Secondary background |
+| `--crt-bg0` | `#e0d2b2` | Recessed surfaces (code blocks, ribbon) |
+| `--crt-bg3` | `#d8c6a0` | Buttons and active items |
+| `--crt-bg4` | `#bfa87e` | Borders |
+| `--crt-fg` | `#3a2c1a` | Main text (oak ink) |
+| `--crt-amber` | `#9a5b12` | Links, tags, highlights (burnt amber) |
+| `--crt-amber-hi` | `#7d4508` | Hover and bold text |
+
+Accent colours are darkened so text on the main background stays at roughly WCAG AA contrast (4.5:1).
 
 ### Font
 

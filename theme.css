@@ -37,9 +37,14 @@
 
   --crt-glow:       rgba(224, 168, 79, 0.4);
   --crt-shadow:     rgba(0, 0, 0, 0.45);
+  --crt-hover:      rgba(224, 168, 79, 0.1);
+  --crt-selection:  rgba(224, 168, 79, 0.3);
+  --crt-cover:      rgba(0, 0, 0, 0.6);
+  --crt-scanline:   rgba(0, 0, 0, 0.18);
+  --crt-on-oak:     var(--crt-fg);
 }
 
-/* 2. Mapping (aplica-se ao dark e ao light, para ficar sempre retro) */
+/* 2. Mapping (shared by dark and light; light only swaps the palette, see 2b) */
 .theme-dark,
 .theme-light {
   --background-primary:         var(--crt-bg);
@@ -47,10 +52,10 @@
   --background-secondary:       var(--crt-bg1);
   --background-secondary-alt:   var(--crt-bg0);
   --background-modifier-border: var(--crt-bg4);
-  --background-modifier-hover:  rgba(224, 168, 79, 0.1);
+  --background-modifier-hover:  var(--crt-hover);
   --background-modifier-form-field: var(--crt-bg0);
   --background-modifier-box-shadow: var(--crt-shadow);
-  --background-modifier-cover:  rgba(0, 0, 0, 0.6);
+  --background-modifier-cover:  var(--crt-cover);
 
   --text-normal:        var(--crt-fg);
   --text-muted:         var(--crt-grey1);
@@ -59,7 +64,7 @@
   --text-accent-hover:  var(--crt-amber-hi);
   --text-on-accent:     var(--crt-bg0);
   --text-highlight-bg:  var(--crt-glow);
-  --text-selection:     rgba(224, 168, 79, 0.3);
+  --text-selection:     var(--crt-selection);
   --text-error:         var(--crt-red);
 
   --interactive-normal:       var(--crt-bg3);
@@ -132,6 +137,55 @@
   --font-monospace-theme: "IBM Plex Mono", "Courier New", monospace;
 }
 
+/* 2b. Light mode: same oak + amber, printed on aged parchment.
+ * Only palette values change; the mapping above picks them up.
+ * Kept after section 2 so the callout colours override it. */
+.theme-light {
+  /* surfaces: main page lightest, recessed/raised surfaces get darker */
+  --crt-bg:         #f3ead5;
+  --crt-bg2:        #ece1c7;
+  --crt-bg1:        #e8dcc0;
+  --crt-bg0:        #e0d2b2;
+  --crt-bg3:        #d8c6a0;
+  --crt-bg4:        #bfa87e;
+
+  --crt-oak:        #8b5e34;
+  --crt-oak-light:  #a06b38;
+
+  /* ink */
+  --crt-fg:         #3a2c1a;
+  --crt-grey0:      #7c6a4a;
+  --crt-grey1:      #65543a;
+
+  /* "hi" means more emphasis: brighter on dark, deeper on light */
+  --crt-amber:      #9a5b12;
+  --crt-amber-hi:   #7d4508;
+  --crt-orange:     #a8501c;
+  --crt-red:        #a33b28;
+  --crt-yellow:     #75620a;
+  --crt-green:      #5a6e22;
+  --crt-aqua:       #3d7355;
+  --crt-blue:       #4b6b63;
+  --crt-purple:     #87505a;
+
+  --crt-glow:       rgba(201, 128, 40, 0.22);
+  --crt-shadow:     rgba(60, 40, 15, 0.18);
+  --crt-hover:      rgba(154, 91, 18, 0.1);
+  --crt-selection:  rgba(201, 128, 40, 0.25);
+  --crt-cover:      rgba(58, 44, 26, 0.35);
+  --crt-scanline:   rgba(90, 60, 20, 0.05);
+  --crt-on-oak:     #f3ead5;
+
+  /* callouts */
+  --color-red-rgb:    163, 59, 40;
+  --color-orange-rgb: 168, 80, 28;
+  --color-yellow-rgb: 117, 98, 10;
+  --color-green-rgb:  90, 110, 34;
+  --color-cyan-rgb:   61, 115, 85;
+  --color-blue-rgb:   75, 107, 99;
+  --color-purple-rgb: 135, 80, 90;
+}
+
 /* 3. Headings: maiusculas, espacadas, com brilho de fosforo */
 .inline-title,
 .HyperMD-header,
@@ -175,7 +229,7 @@ button:not(.clickable-icon) {
   background-color: var(--interactive-normal);
   color: var(--text-normal);
 }
-button.mod-cta { background-color: var(--crt-oak); color: var(--crt-fg); }
+button.mod-cta { background-color: var(--crt-oak); color: var(--crt-on-oak); }
 
 select, .dropdown { background-color: var(--crt-bg3); color: var(--text-normal); }
 
@@ -186,6 +240,7 @@ select, .dropdown { background-color: var(--crt-bg3); color: var(--text-normal);
 .cm-s-obsidian div.HyperMD-codeblock-end-bg { background-color: var(--crt-bg0); }
 
 .callout { background-color: rgba(var(--callout-color), 0.18); }
+.theme-light .callout { background-color: rgba(var(--callout-color), 0.12); }
 
 body { --file-line-width: 1000px; }
 
@@ -198,8 +253,8 @@ body::after {
   z-index: 9999;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.18) 0px,
-    rgba(0, 0, 0, 0.18) 1px,
+    var(--crt-scanline) 0px,
+    var(--crt-scanline) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -223,7 +278,7 @@ body::after {
 .nav-file-title-content   { color: var(--text-muted); }
 
 .tree-item-self:hover {
-  background-color: rgba(224, 168, 79, 0.1);
+  background-color: var(--crt-hover);
   border-left-color: var(--crt-oak);
 }
 
